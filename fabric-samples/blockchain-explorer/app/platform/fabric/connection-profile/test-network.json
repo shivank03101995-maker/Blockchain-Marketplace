@@ -1,0 +1,187 @@
+{
+	"name": "test-network",
+	"version": "1.0.0",
+	"license": "Apache-2.0",
+	"client": {
+		"tlsEnable": true,
+		"adminCredential": {
+			"id": "exploreradmin",
+			"password": "exploreradminpw"
+		},
+		"enableAuthentication": true,
+		"organization": "DTCPMSP",
+		"connection": {
+			"timeout": {
+				"peer": {
+					"endorser": "6000"
+				},
+				"orderer": "6000"
+			}
+		}
+	},
+	"channels": {
+		"drc-marketplace": {
+			"orderers": [
+				"orderer.mpsedc.example.com"
+			],
+			"peers": {
+				"peer0.dtcp.example.com": {},
+				"peer0.ulbs.example.com": {},
+				"peer0.marketplace.example.com": {}
+			},
+			"connection": {
+				"timeout": {
+					"peer": {
+						"endorser": "6000",
+						"eventHub": "6000",
+						"eventReg": "6000"
+					}
+				}
+			}
+		},
+		"approval-channel": {
+			"orderers": [
+				"orderer.mpsedc.example.com"
+			],
+			"peers": {
+				"peer0.dtcp.example.com": {},
+				"peer0.ulbs.example.com": {}
+			},
+			"connection": {
+				"timeout": {
+					"peer": {
+						"endorser": "6000",
+						"eventHub": "6000",
+						"eventReg": "6000"
+					}
+				}
+			}
+		},
+		"audit-channel": {
+			"orderers": [
+				"orderer.mpsedc.example.com"
+			],
+			"peers": {
+				"peer0.dtcp.example.com": {},
+				"peer0.registrar.example.com": {}
+			},
+			"connection": {
+				"timeout": {
+					"peer": {
+						"endorser": "6000",
+						"eventHub": "6000",
+						"eventReg": "6000"
+					}
+				}
+			}
+		}
+	},
+	"organizations": {
+		"DTCPMSP": {
+			"mspid": "DTCPMSP",
+			"adminPrivateKey": {
+				"path": "/home/ssingh1/Desktop/DRC-MarKEt/fabric-samples/test-network/organizations/peerOrganizations/dtcp.example.com/users/Admin@dtcp.example.com/msp/keystore/priv_sk"
+			},
+			"peers": [
+				"peer0.dtcp.example.com"
+			],
+			"signedCert": {
+				"path": "/home/ssingh1/Desktop/DRC-MarKEt/fabric-samples/test-network/organizations/peerOrganizations/dtcp.example.com/users/Admin@dtcp.example.com/msp/signcerts/Admin@dtcp.example.com-cert.pem"
+			}
+		},
+		"ULBsMSP": {
+			"mspid": "ULBsMSP",
+			"adminPrivateKey": {
+				"path": "/home/ssingh1/Desktop/DRC-MarKEt/fabric-samples/test-network/organizations/peerOrganizations/ulbs.example.com/users/Admin@ulbs.example.com/msp/keystore/priv_sk"
+			},
+			"peers": [
+				"peer0.ulbs.example.com"
+			],
+			"signedCert": {
+				"path": "/home/ssingh1/Desktop/DRC-MarKEt/fabric-samples/test-network/organizations/peerOrganizations/ulbs.example.com/users/Admin@ulbs.example.com/msp/signcerts/Admin@ulbs.example.com-cert.pem"
+			}
+		},
+		"MarketplaceMSP": {
+			"mspid": "MarketplaceMSP",
+			"adminPrivateKey": {
+				"path": "/home/ssingh1/Desktop/DRC-MarKEt/fabric-samples/test-network/organizations/peerOrganizations/marketplace.example.com/users/Admin@marketplace.example.com/msp/keystore/priv_sk"
+			},
+			"peers": [
+				"peer0.marketplace.example.com"
+			],
+			"signedCert": {
+				"path": "/home/ssingh1/Desktop/DRC-MarKEt/fabric-samples/test-network/organizations/peerOrganizations/marketplace.example.com/users/Admin@marketplace.example.com/msp/signcerts/Admin@marketplace.example.com-cert.pem"
+			}
+		},
+		"MPSEDCMSP": {
+			"mspid": "MPSEDCMSP",
+			"peers": []
+		},
+		"RegistrarMSP": {
+			"mspid": "RegistrarMSP",
+			"adminPrivateKey": {
+				"path": "/home/ssingh1/Desktop/DRC-MarKEt/fabric-samples/test-network/organizations/peerOrganizations/registrar.example.com/users/Admin@registrar.example.com/msp/keystore/priv_sk"
+			},
+			"peers": [
+				"peer0.registrar.example.com"
+			],
+			"signedCert": {
+				"path": "/home/ssingh1/Desktop/DRC-MarKEt/fabric-samples/test-network/organizations/peerOrganizations/registrar.example.com/users/Admin@registrar.example.com/msp/signcerts/Admin@registrar.example.com-cert.pem"
+			}
+		}
+	},
+	"orderers": {
+		"orderer.mpsedc.example.com": {
+			"url": "grpcs://localhost:7050",
+			"tlsCACerts": {
+				"path": "/home/ssingh1/Desktop/DRC-MarKEt/fabric-samples/test-network/organizations/ordererOrganizations/mpsedc.example.com/orderers/orderer.mpsedc.example.com/tls/ca.crt"
+			},
+			"grpcOptions": {
+				"ssl-target-name-override": "orderer.mpsedc.example.com",
+				"hostnameOverride": "orderer.mpsedc.example.com"
+			}
+		}
+	},
+	"peers": {
+		"peer0.dtcp.example.com": {
+			"url": "grpcs://localhost:7051",
+			"tlsCACerts": {
+				"path": "/home/ssingh1/Desktop/DRC-MarKEt/fabric-samples/test-network/organizations/peerOrganizations/dtcp.example.com/peers/peer0.dtcp.example.com/tls/ca.crt"
+			},
+			"grpcOptions": {
+				"ssl-target-name-override": "peer0.dtcp.example.com",
+				"hostnameOverride": "peer0.dtcp.example.com"
+			}
+		},
+		"peer0.ulbs.example.com": {
+			"url": "grpcs://localhost:8051",
+			"tlsCACerts": {
+				"path": "/home/ssingh1/Desktop/DRC-MarKEt/fabric-samples/test-network/organizations/peerOrganizations/ulbs.example.com/peers/peer0.ulbs.example.com/tls/ca.crt"
+			},
+			"grpcOptions": {
+				"ssl-target-name-override": "peer0.ulbs.example.com",
+				"hostnameOverride": "peer0.ulbs.example.com"
+			}
+		},
+		"peer0.marketplace.example.com": {
+			"url": "grpcs://localhost:10051",
+			"tlsCACerts": {
+				"path": "/home/ssingh1/Desktop/DRC-MarKEt/fabric-samples/test-network/organizations/peerOrganizations/marketplace.example.com/peers/peer0.marketplace.example.com/tls/ca.crt"
+			},
+			"grpcOptions": {
+				"ssl-target-name-override": "peer0.marketplace.example.com",
+				"hostnameOverride": "peer0.marketplace.example.com"
+			}
+		},
+		"peer0.registrar.example.com": {
+			"url": "grpcs://localhost:9051",
+			"tlsCACerts": {
+				"path": "/home/ssingh1/Desktop/DRC-MarKEt/fabric-samples/test-network/organizations/peerOrganizations/registrar.example.com/peers/peer0.registrar.example.com/tls/ca.crt"
+			},
+			"grpcOptions": {
+				"ssl-target-name-override": "peer0.registrar.example.com",
+				"hostnameOverride": "peer0.registrar.example.com"
+			}
+		}
+	}
+}

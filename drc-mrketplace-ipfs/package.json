@@ -1,0 +1,44 @@
+{
+  "name": "drc-marketplace-api",
+  "version": "1.0.0",
+  "description": "Secure Blockchain-Based Transferable Development Rights Marketplace API",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "event-listener": "node src/services/eventListener.js",
+    "start:all": "node src/startup.js"
+  },
+  "keywords": [
+    "blockchain",
+    "hyperledger-fabric",
+    "drc",
+    "marketplace"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@sendgrid/mail": "^8.1.6",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "express-validator": "^7.0.1",
+    "fabric-ca-client": "^2.2.20",
+    "fabric-network": "^2.2.20",
+    "helmet": "^7.1.0",
+    "ipfs-http-client": "^60.0.1",
+    "joi": "^17.11.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.0.3",
+    "multer": "^2.0.2",
+    "nodemailer": "^8.0.1",
+    "twilio": "^5.12.1",
+    "winston": "^3.11.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

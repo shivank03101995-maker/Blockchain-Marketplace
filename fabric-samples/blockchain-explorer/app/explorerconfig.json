@@ -1,0 +1,22 @@
+{
+	"persistence": "postgreSQL",
+	"platforms": ["fabric"],
+	"postgreSQL": {
+		"host": "localhost",
+		"port": "5432",
+		"database": "fabricexplorer",
+		"username": "hppoc",
+		"passwd": "password"
+	},
+	"sync": {
+		"type": "local",
+		"platform": "fabric",
+		"blocksSyncTime": "3"
+	},
+	"jwt": {
+		"secret": "a secret phrase!!",
+		"expiresIn": "2h"
+	},
+	"logLevel": "info",
+	"network": "test-network"
+}

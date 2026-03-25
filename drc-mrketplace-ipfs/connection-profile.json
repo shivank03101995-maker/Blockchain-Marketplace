@@ -1,0 +1,170 @@
+{
+  "name": "drc-marketplace-network",
+  "version": "1.0.0",
+  "client": {
+    "organization": "Marketplace",
+    "connection": {
+      "timeout": {
+        "peer": {
+          "endorser": "30000",
+          "eventHub": "30000",
+          "eventReg": "30000"
+        },
+        "orderer": "30000"
+      }
+    },
+    "grpcOptions": {
+      "request-timeout": 60000,
+      "wait-for-ready-timeout": 0,
+      "grpc.keepalive_time_ms": 30000,
+      "grpc.keepalive_timeout_ms": 5000,
+      "grpc.keepalive_permit_without_calls": true,
+      "grpc.http2.max_pings_without_data": 0,
+      "grpc.http2.min_time_between_pings_ms": 10000,
+      "grpc.http2.min_ping_interval_without_data_ms": 300000,
+      "grpc-wait-for-ready-timeout": 0
+    }
+  },
+  "organizations": {
+    "Marketplace": {
+      "mspid": "MarketplaceMSP",
+      "peers": [
+        "peer0.marketplace.example.com"
+      ],
+      "certificateAuthorities": [
+        "ca.marketplace.example.com"
+      ]
+    },
+    "DTCP": {
+      "mspid": "DTCPMSP",
+      "peers": [
+        "peer0.dtcp.example.com"
+      ]
+    },
+    "ULBs": {
+      "mspid": "ULBsMSP",
+      "peers": [
+        "peer0.ulbs.example.com"
+      ]
+    }
+  },
+  "orderers": {
+    "orderer.mpsedc.example.com": {
+      "url": "grpcs://localhost:7050",
+      "tlsCACerts": {
+        "path": "/home/ssingh1/Desktop/DRC-MarKEt/fabric-samples/test-network/organizations/ordererOrganizations/mpsedc.example.com/orderers/orderer.mpsedc.example.com/tls/ca.crt"
+      },
+      "grpcOptions": {
+        "ssl-target-name-override": "orderer.mpsedc.example.com",
+        "hostnameOverride": "orderer.mpsedc.example.com",
+        "request-timeout": 60000,
+        "wait-for-ready-timeout": 0,
+        "deadline": 60000,
+        "grpc-wait-for-ready-timeout": 0
+      }
+    }
+  },
+  "peers": {
+    "peer0.marketplace.example.com": {
+      "url": "grpcs://localhost:10051",
+      "tlsCACerts": {
+        "path": "/home/ssingh1/Desktop/DRC-MarKEt/fabric-samples/test-network/organizations/peerOrganizations/marketplace.example.com/peers/peer0.marketplace.example.com/tls/ca.crt"
+      },
+      "grpcOptions": {
+        "ssl-target-name-override": "peer0.marketplace.example.com",
+        "hostnameOverride": "peer0.marketplace.example.com",
+        "request-timeout": 60000,
+        "wait-for-ready-timeout": 0,
+        "deadline": 60000,
+        "grpc-wait-for-ready-timeout": 0
+      }
+    },
+    "peer0.dtcp.example.com": {
+      "url": "grpcs://localhost:7051",
+      "tlsCACerts": {
+        "path": "/home/ssingh1/Desktop/DRC-MarKEt/fabric-samples/test-network/organizations/peerOrganizations/dtcp.example.com/peers/peer0.dtcp.example.com/tls/ca.crt"
+      },
+      "grpcOptions": {
+        "ssl-target-name-override": "peer0.dtcp.example.com",
+        "hostnameOverride": "peer0.dtcp.example.com",
+        "request-timeout": 60000,
+        "wait-for-ready-timeout": 0,
+        "deadline": 60000,
+        "grpc-wait-for-ready-timeout": 0
+      }
+    },
+    "peer0.ulbs.example.com": {
+      "url": "grpcs://localhost:8051",
+      "tlsCACerts": {
+        "path": "/home/ssingh1/Desktop/DRC-MarKEt/fabric-samples/test-network/organizations/peerOrganizations/ulbs.example.com/peers/peer0.ulbs.example.com/tls/ca.crt"
+      },
+      "grpcOptions": {
+        "ssl-target-name-override": "peer0.ulbs.example.com",
+        "hostnameOverride": "peer0.ulbs.example.com",
+        "request-timeout": 60000,
+        "wait-for-ready-timeout": 0,
+        "deadline": 60000,
+        "grpc-wait-for-ready-timeout": 0
+      }
+    }
+  },
+  "certificateAuthorities": {
+    "ca.marketplace.example.com": {
+      "url": "https://localhost:10054",
+      "caName": "ca.marketplace.example.com",
+      "tlsCACerts": {
+        "pem": "-----BEGIN CERTIFICATE-----\nMIICbzCCAhagAwIBAgIRAIxxvzvGO5uYYnd3w07w6zwwCgYIKoZIzj0EAwIwgYEx\nCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1TYW4g\nRnJhbmNpc2NvMSAwHgYDVQQKExdtYXJrZXRwbGFjZS5leGFtcGxlLmNvbTEjMCEG\nA1UEAxMaY2EubWFya2V0cGxhY2UuZXhhbXBsZS5jb20wHhcNMjUxMjMwMDkyMjAw\nWhcNMzUxMjI4MDkyMjAwWjCBgTELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlm\nb3JuaWExFjAUBgNVBAcTDVNhbiBGcmFuY2lzY28xIDAeBgNVBAoTF21hcmtldHBs\nYWNlLmV4YW1wbGUuY29tMSMwIQYDVQQDExpjYS5tYXJrZXRwbGFjZS5leGFtcGxl\nLmNvbTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABLeAI5CNqS2zigIYe+y7Zp1E\nwDhepYqQx2b25hOFkyNKL4qM1CPXL0+luWDrAeo3lBFrnimFH3wjGXO3LphRqaaj\nbTBrMA4GA1UdDwEB/wQEAwIBpjAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUH\nAwEwDwYDVR0TAQH/BAUwAwEB/zApBgNVHQ4EIgQgYtgSSXlMxFwUi7EKwt6Ixh23\niiRUsN0Bsk9sbFV5DqswCgYIKoZIzj0EAwIDRwAwRAIgLftLb0vXxW32/4csmdh4\n63IWX44r85UOmR6a5caAs/UCIH40+W4UEc7E55EnfSebF+jyM4vuAUQyaXsPmG/2\n3Exl\n-----END CERTIFICATE-----\n"
+      },
+      "httpOptions": {
+        "verify": false
+      }
+    }
+  },
+  "channels": {
+    "drc-marketplace": {
+      "orderers": [
+        "orderer.mpsedc.example.com"
+      ],
+      "peers": {
+        "peer0.marketplace.example.com": {
+          "endorsingPeer": true,
+          "chaincodeQuery": true,
+          "ledgerQuery": true,
+          "eventSource": true
+        },
+        "peer0.dtcp.example.com": {
+          "endorsingPeer": true,
+          "chaincodeQuery": true,
+          "ledgerQuery": true,
+          "eventSource": true
+        },
+        "peer0.ulbs.example.com": {
+          "endorsingPeer": true,
+          "chaincodeQuery": true,
+          "ledgerQuery": true,
+          "eventSource": true
+        }
+      }
+    },
+    "approval-channel": {
+      "orderers": [
+        "orderer.mpsedc.example.com"
+      ],
+      "peers": {
+        "peer0.dtcp.example.com": {
+          "endorsingPeer": true,
+          "chaincodeQuery": true,
+          "ledgerQuery": true,
+          "eventSource": true
+        },
+        "peer0.ulbs.example.com": {
+          "endorsingPeer": true,
+          "chaincodeQuery": true,
+          "ledgerQuery": true,
+          "eventSource": true
+        }
+      }
+    }
+  }
+}
+

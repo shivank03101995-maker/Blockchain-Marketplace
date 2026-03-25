@@ -1,0 +1,14 @@
+node_modules/
+.env
+*.log
+.DS_Store
+fabric-identities/
+*.pem
+*.key
+*.crt
+dist/
+build/
+coverage/
+.nyc_output/
+
+
