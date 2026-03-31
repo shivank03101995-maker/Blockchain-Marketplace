@@ -1,0 +1,61 @@
+.helpdesk-panel {
+  display: grid;
+  gap: 22px;
+}
+
+.helpdesk-header {
+  display: grid;
+  gap: 8px;
+}
+
+.helpdesk-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.helpdesk-meta-card,
+.helpdesk-topic-card {
+  border: 1px solid #d8e2ef;
+  border-radius: 12px;
+  padding: 18px;
+  background: #f8fbff;
+}
+
+.helpdesk-meta-card h3,
+.helpdesk-topic-card h3 {
+  margin: 0 0 10px;
+  color: #123763;
+  font-size: 17px;
+}
+
+.helpdesk-meta-card p,
+.helpdesk-topic-card p,
+.helpdesk-note p {
+  margin: 0 0 10px;
+  color: #4b5d73;
+  line-height: 1.65;
+  font-size: 14px;
+}
+
+.helpdesk-topic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.helpdesk-note {
+  border-top: 1px solid #d9e3f0;
+  padding-top: 6px;
+}
+
+.helpdesk-note p {
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .helpdesk-meta-grid,
+  .helpdesk-topic-grid {
+    grid-template-columns: 1fr;
+  }
+}

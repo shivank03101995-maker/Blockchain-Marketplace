@@ -1,0 +1,56 @@
+.sitemap-panel {
+  display: grid;
+  gap: 22px;
+}
+
+.sitemap-header {
+  display: grid;
+  gap: 8px;
+}
+
+.sitemap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.sitemap-card {
+  border: 1px solid #d8e2ef;
+  border-radius: 12px;
+  padding: 18px;
+  background: #f8fbff;
+}
+
+.sitemap-card h3 {
+  margin: 0 0 12px;
+  color: #123763;
+  font-size: 17px;
+}
+
+.sitemap-card ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #4b5d73;
+}
+
+.sitemap-card li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+.sitemap-note {
+  border-top: 1px solid #d9e3f0;
+  padding-top: 6px;
+}
+
+.sitemap-note p {
+  margin: 0;
+  color: #4b5d73;
+  line-height: 1.65;
+}
+
+@media (max-width: 860px) {
+  .sitemap-grid {
+    grid-template-columns: 1fr;
+  }
+}

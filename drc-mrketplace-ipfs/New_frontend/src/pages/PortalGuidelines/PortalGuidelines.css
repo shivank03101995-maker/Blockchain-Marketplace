@@ -1,0 +1,52 @@
+.guidelines-panel {
+  display: grid;
+  gap: 22px;
+}
+
+.guidelines-header {
+  display: grid;
+  gap: 8px;
+}
+
+.guidelines-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.guideline-card {
+  border: 1px solid #d8e2ef;
+  border-radius: 12px;
+  padding: 18px;
+  background: #f8fbff;
+}
+
+.guideline-card h3 {
+  margin: 0 0 10px;
+  color: #123763;
+  font-size: 17px;
+}
+
+.guideline-card p {
+  margin: 0;
+  color: #4b5d73;
+  line-height: 1.65;
+  font-size: 14px;
+}
+
+.guidelines-note {
+  border-top: 1px solid #d9e3f0;
+  padding-top: 6px;
+}
+
+.guidelines-note p {
+  margin: 0;
+  color: #4b5d73;
+  line-height: 1.65;
+}
+
+@media (max-width: 860px) {
+  .guidelines-grid {
+    grid-template-columns: 1fr;
+  }
+}
