@@ -10,6 +10,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
+import { loadIdentity } from './src/utils/fabricIdentity.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -71,24 +72,17 @@ async function testBlockchain() {
       throw new Error(`Connection profile not found: ${connectionProfilePath}`);
     }
     
-    const connectionProfile = JSON.parse(fs.readFileSync(connectionProfilePath, 'utf8'));
+    JSON.parse(fs.readFileSync(connectionProfilePath, 'utf8'));
     const channelName = process.env.FABRIC_CHANNEL_NAME || 'drc-marketplace';
     const chaincodeName = process.env.FABRIC_CHAINCODE_NAME || 'drc-marketplace-chaincode';
-    
-    // Check if identity files exist
-    const identityBasePath = process.env.FABRIC_IDENTITY_BASE_PATH || './fabric-identities';
+
+    // Reuse the same identity loading path as the backend so this check matches runtime behavior.
     const testIdentity = 'citizen-pool-1';
-    const identityPath = path.join(identityBasePath, testIdentity);
-    const certPath = path.join(identityPath, 'cert.pem');
-    const keyPath = path.join(identityPath, 'key.pem');
-    
-    if (!fs.existsSync(certPath) || !fs.existsSync(keyPath)) {
-      throw new Error(`Identity files not found for ${testIdentity}. Please set up Fabric identities.`);
-    }
+    await loadIdentity(testIdentity);
     
     results.blockchain = { 
       status: 'success', 
-      message: `Connection profile found. Channel: ${channelName}, Chaincode: ${chaincodeName}, Identity: ${testIdentity}` 
+      message: `Connection profile found. Channel: ${channelName}, Chaincode: ${chaincodeName}, Identity: ${testIdentity} resolved via backend Fabric loader` 
     };
     console.log(`   ✅ Blockchain: ${results.blockchain.message}\n`);
   } catch (error) {
@@ -184,4 +178,3 @@ async function runAllTests() {
 }
 
 runAllTests().catch(console.error);
-

@@ -8,8 +8,10 @@ set -e
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKEND_DIR="$SCRIPT_DIR"
-# Prefer newest frontend folders (fallbacks keep older setups working)
-if [ -d "$SCRIPT_DIR/frontend-latest" ]; then
+# Prefer the actively maintained frontend first, then keep older fallbacks working.
+if [ -d "$SCRIPT_DIR/New_frontend" ]; then
+    FRONTEND_DIR="$SCRIPT_DIR/New_frontend"
+elif [ -d "$SCRIPT_DIR/frontend-latest" ]; then
     FRONTEND_DIR="$SCRIPT_DIR/frontend-latest"
 elif [ -d "$SCRIPT_DIR/drc-marketplace-frontened-test" ]; then
     FRONTEND_DIR="$SCRIPT_DIR/drc-marketplace-frontened-test"
@@ -133,4 +135,3 @@ trap "echo ''; echo '🛑 Stopping services...'; kill $BACKEND_PID $EVENT_LISTEN
 
 # Keep script running
 wait
-

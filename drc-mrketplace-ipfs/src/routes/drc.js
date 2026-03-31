@@ -1061,6 +1061,7 @@ router.post(
     try {
       const { drcId, zone, fsi, area, location, city, state, address, pincode, latitude, longitude, imageHash, documentHash } = req.body;
       const user = req.user;
+      const userPlain = user.toObject ? user.toObject() : (user._doc ? { ...user._doc } : { ...user });
       const docHash = (documentHash && String(documentHash).trim()) || null;
       if (!docHash) {
         return res.status(400).json({
@@ -1239,8 +1240,6 @@ router.post(
 
       // Also create DRC on approval-channel so it can be approved
       try {
-        // Convert Mongoose document to plain object and ensure required properties
-        const userPlain = user.toObject ? user.toObject() : (user._doc ? { ...user._doc } : { ...user });
         const issueUser = {
           ...userPlain,
           role: userPlain.role || user.role || 'authority', // Ensure role is preserved
@@ -1275,6 +1274,12 @@ router.post(
           // DRC already exists on approval channel - this is fine, try to get existing txId
           logger.info(`DRC ${finalDrcId} already exists on approval-channel - this is expected`);
           try {
+            const issueUser = {
+              ...userPlain,
+              role: userPlain.role || user.role || 'authority',
+              level: userPlain.level || user.level || 'L1',
+              _approvalOrg: 'DTCP'
+            };
             const { gateway: readGateway, contract: readContract } = await getApprovalContract(issueUser);
             try {
               const existingResult = await readContract.evaluateTransaction('ReadDRC', finalDrcId);
@@ -2223,6 +2228,9 @@ router.get(
         ]
       })
         .select('drcId zone fsi area location city state address pincode latitude longitude imageHash documentHash status isListed listedPrice lastSalePrice listingType listedAt ipfsHash createdAt updatedAt blockchainTxId transactions transferCertificate currentOwner')
+        .populate('currentOwner', 'name email')
+        .populate('transactions.from', 'name email')
+        .populate('transactions.to', 'name email')
         .sort({ createdAt: -1 });
 
       const formatted = assets.map(drc => {
@@ -2270,6 +2278,33 @@ router.get(
           updatedAt: drc.updatedAt,
           blockchainTxId: drc.blockchainTxId,
           transferCertificate: drc.transferCertificate || null,
+          currentOwner: drc.currentOwner
+            ? {
+                id: drc.currentOwner._id,
+                name: drc.currentOwner.name || 'Unknown',
+                email: drc.currentOwner.email || '',
+              }
+            : null,
+          transactions: (drc.transactions || []).map((tx) => ({
+            type: tx.type,
+            price: tx.price || null,
+            timestamp: tx.timestamp,
+            txId: tx.txId || null,
+            from: tx.from
+              ? {
+                  id: tx.from._id,
+                  name: tx.from.name || 'Unknown',
+                  email: tx.from.email || '',
+                }
+              : null,
+            to: tx.to
+              ? {
+                  id: tx.to._id,
+                  name: tx.to.name || 'Unknown',
+                  email: tx.to.email || '',
+                }
+              : null,
+          })),
         };
       });
 
